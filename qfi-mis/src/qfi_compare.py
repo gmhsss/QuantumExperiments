@@ -1,6 +1,8 @@
 """QAOA vs EDA (PBIL/UMDA) vs GA na MESMA paisagem I_F(x). Eixo x: nº de avaliacoes de H."""
 import numpy as np, sys, os
 from scipy.optimize import minimize
+OBJ=os.environ.get('QFI_OBJ','energy')  # 'energy': COBYLA minimiza <H> (padrao) | 'qfi': COBYLA maximiza <I_F> (custo = -<I_F> amostrado)
+SUF='' if OBJ=='energy' else '_qfiobj'
 N=int(os.environ.get('QFI_N',14)); S=1024; BUDGETS=np.unique(np.logspace(np.log10(64),np.log10(150000),14).astype(int))
 OM=2**N
 bits=((np.arange(OM)[:,None]>>np.arange(N))&1).astype(np.int8)
@@ -30,7 +32,7 @@ def run_qaoa(H,IF,p,seed,maxev):
     r=np.random.default_rng(seed); x0=np.concatenate([r.uniform(0,.5,p),r.uniform(0,.8,p)])
     hist=[]; best=[np.inf,x0]
     def f(x):
-        pr=qaoa_p(x,H,p); idx=r.choice(OM,S,p=pr/pr.sum()); e=H[idx].mean()
+        pr=qaoa_p(x,H,p); idx=r.choice(OM,S,p=pr/pr.sum()); e=H[idx].mean() if OBJ=='energy' else -IF[idx].mean()
         if e<best[0]: best[0]=e;best[1]=x.copy()
         hist.append(float(pr@IF) if False else None); hist[-1]=(best[1].copy()); return e
     minimize(f,x0,method="COBYLA",options={"maxiter":maxev,"rhobeg":0.3})
@@ -83,13 +85,13 @@ if __name__=="__main__":
             for lam in (64,256): res.setdefault(f"UMDA lam={lam}",[]).append((u,top,run_eda(H,IF,"umda",lam,0,s,BUDGETS[-1])))
             for pop in (32,128): res.setdefault(f"GA pop={pop}",[]).append((u,top,run_ga(H,IF,pop,s,BUDGETS[-1])))
         print("graph",g,"edges",len(e),"uniform <I_F>=%.3f max I_F=%.3f"%(u,top),flush=True)
-    np.save(f"res_n{N}.npy",{k:[(a,b,list(c)) for a,b,c in v] for k,v in res.items()},allow_pickle=True)
+    np.save(f"res_n{N}{SUF}.npy",{k:[(a,b,list(c)) for a,b,c in v] for k,v in res.items()},allow_pickle=True)
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     def prog(v): return np.nanmean([(c-a)/(b-a) for a,b,c in v],axis=0)
     fig,ax=plt.subplots(figsize=(8,5)); summ={}
     for k,v in res.items():
         y=prog(v); summ[k]=y; ax.plot(BUDGETS,y,label=k,ls="-" if k.startswith("QAOA") else ("--" if "GA" not in k else ":"),lw=2 if k.startswith("QAOA") else 1)
     ax.axhline(0,c="k",lw=.8); ax.set_xscale("log"); ax.set_xlabel("avaliacoes de H (amostras)"); ax.set_ylabel("progresso normalizado de <I_F>  (0=uniforme, 1=max)")
-    ax.legend(fontsize=7); plt.tight_layout(); plt.savefig(f"qfi_compare_n{N}.png",dpi=140)
+    ax.legend(fontsize=7); plt.tight_layout(); plt.savefig(f"qfi_compare_n{N}{SUF}.png",dpi=140)
     print("\nbudget:",list(BUDGETS))
     for k,y in summ.items(): print(f"{k:22s}",np.round(y,3))
