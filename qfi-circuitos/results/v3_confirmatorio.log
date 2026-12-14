@@ -1,0 +1,28 @@
+v3 CONFIRMATÓRIA. Pré-definido ANTES de rodar:
+- limite de 50 portas p/ todos; acréscimo que passaria de 50 vira remoção aleatória (mesma regra p/ todos)
+- T escolhido só no desenvolvimento (circuitos dev), depois CONGELADO
+- comparação principal: F+QFI vs sorteio, melhor F após 1500 aval., Δ pareado por circuito inicial, IC95% bootstrap, n=300 circuitos NOVOS
+- ganho que vale a pena: +0.05.  Se limite superior do IC < +0.05 -> 'descartamos ganho >= 0.05 nestas condições'; senão -> 'não detectado / inconclusivo'
+- secundárias: F+QFI vs só F; sorteio+fase paga (volta ao SORTEIO quando a fase não indica) vs sorteio
+
+dev T= 0.03 melhor F médio 0.706
+dev T= 0.06 melhor F médio 0.756
+dev T= 0.1 melhor F médio 0.795
+dev T= 0.2 melhor F médio 0.73
+T escolhido (congelado): 0.1
+treino 9000 estados | classes: {'fase+': 1267, 'fase-': 1245, 'inserir': 2030, 'remover': 2776, 'ajustar': 1667} | 30 s  TUDO CONGELADO
+sorteio ok 44 s
+previsor F+QFI ok 146 s
+previsor só F ok 256 s
+sorteio + fase paga ok 260 s
+
+n=300 circuitos iniciais novos | melhor F após 1500 aval.
+  sorteio                F=0.749 (500: 0.656, 100: 0.362) | L médio 48.5
+  previsor F+QFI         F=0.771 (500: 0.680, 100: 0.411) | L médio 47.3
+  previsor só F          F=0.771 (500: 0.680, 100: 0.411) | L médio 47.3
+  sorteio + fase paga    F=0.531 (500: 0.341, 100: 0.174) | L médio 46.1
+
+PRINCIPAL  F+QFI − sorteio: +0.023 [+0.003, +0.042]  -> descartamos ganho >= 0.05 nestas condições
+secundária previsor F+QFI − previsor só F: +0.000 [+0.000, +0.000]
+secundária previsor só F − sorteio: +0.023 [+0.003, +0.042]
+secundária sorteio + fase paga − sorteio: -0.218 [-0.240, -0.195]

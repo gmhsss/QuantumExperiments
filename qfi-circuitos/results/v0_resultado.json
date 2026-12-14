@@ -1,0 +1,67 @@
+{
+ "aleatória, 1 tentativa": {
+  "sucesso": 0.025,
+  "mediana": 115.0,
+  "media": 115.0
+ },
+ "testar 3 e ficar com a melhor": {
+  "sucesso": 0.025,
+  "mediana": 127.0,
+  "media": 127.0
+ },
+ "testar 5 e ficar com a melhor": {
+  "sucesso": 0.025,
+  "mediana": 126.0,
+  "media": 126.0
+ },
+ "testar 10 e ficar com a melhor": {
+  "sucesso": 0.025,
+  "mediana": 171.0,
+  "media": 171.0
+ },
+ "sempre remover porta": {
+  "sucesso": 0.0,
+  "mediana": null,
+  "media": null
+ },
+ "prever só com F [custo extra 0/passo]": {
+  "sucesso": 0.0125,
+  "mediana": 14.0,
+  "media": 14.0
+ },
+ "prever só com F [custo extra 5/passo]": {
+  "sucesso": 0.0125,
+  "mediana": 79.0,
+  "media": 79.0
+ },
+ "prever com F+QFI [custo extra 0/passo]": {
+  "sucesso": 0.0125,
+  "mediana": 14.0,
+  "media": 14.0
+ },
+ "prever com F+QFI [custo extra 5/passo]": {
+  "sucesso": 0.0125,
+  "mediana": 79.0,
+  "media": 79.0
+ },
+ "prever com F+QFI+Sv+L,n2 [custo extra 0/passo]": {
+  "sucesso": 0.0125,
+  "mediana": 21.0,
+  "media": 21.0
+ },
+ "prever com F+QFI+Sv+L,n2 [custo extra 5/passo]": {
+  "sucesso": 0.0125,
+  "mediana": 121.0,
+  "media": 121.0
+ },
+ "prever com +fase (diagnóstico) [custo extra 0/passo]": {
+  "sucesso": 0.0,
+  "mediana": null,
+  "media": null
+ },
+ "prever com +fase (diagnóstico) [custo extra 5/passo]": {
+  "sucesso": 0.0,
+  "mediana": null,
+  "media": null
+ }
+}

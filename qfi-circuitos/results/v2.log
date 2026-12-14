@@ -1,0 +1,26 @@
+dev T= 0.0 melhor F médio 0.521
+dev T= 0.01 melhor F médio 0.634
+dev T= 0.03 melhor F médio 0.695
+busca escolhida T = 0.03
+treino 9000 estados; melhor classe: {'fase+': 766, 'fase-': 727, 'inserir': 857, 'remover': 3473, 'ajustar': 3163} | 44 s  CONGELADO
+sorteio (1 tentativa) ok 57 s
+sempre remover ok 58 s
+testar 3, ficar com a melhor ok 67 s
+previsor só F ok 118 s
+previsor F+QFI ok 168 s
+previsor estrutura ok 216 s
+fase paga (5 med./passo) ok 217 s
+
+melhor F após 1500 aval. (média, n=100) | L médio da trajetória | Δ pareado vs SORTEIO [IC95%] | Δ vs sempre remover
+sorteio (1 tentativa)          F=0.673 L=156.6 | +0.000 [+0.000,+0.000] | +0.244 [+0.204,+0.285]
+sempre remover                 F=0.429 L=  3.3 | -0.244 [-0.285,-0.204] | +0.000 [+0.000,+0.000]
+testar 3, ficar com a melhor   F=0.623 L=105.2 | -0.050 [-0.091,-0.009] | +0.194 [+0.152,+0.238]
+previsor só F                  F=0.674 L=129.1 | +0.001 [-0.034,+0.038] | +0.245 [+0.205,+0.287]
+previsor F+QFI                 F=0.692 L=129.7 | +0.019 [-0.024,+0.063] | +0.263 [+0.222,+0.305]
+previsor estrutura             F=0.664 L=105.1 | -0.009 [-0.053,+0.036] | +0.235 [+0.196,+0.274]
+fase paga (5 med./passo)       F=0.434 L=  6.0 | -0.239 [-0.285,-0.194] | +0.005 [-0.013,+0.027]
+
+pares diretos entre previsores (Δ F@1500 [IC95%]):
+  previsor F+QFI − previsor só F: +0.018 [-0.018,+0.054]
+  previsor estrutura − previsor F+QFI: -0.028 [-0.066,+0.010]
+  previsor estrutura − previsor só F: -0.010 [-0.050,+0.030]
