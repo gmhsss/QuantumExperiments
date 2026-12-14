@@ -1,40 +1,18 @@
-# QuantumExperiments
+# QuantumExperiments — PIBIC PUCPR 2026/2027
 
-A little lab notebook of quantum experiments, written in [Qiskit](https://www.ibm.com/quantum/qiskit) — from "what even is superposition?" all the way to noisy circuits and small agentic policies. Built to learn by *running things*, breaking them with noise, and plotting what happens. 
+Iniciação científica (PUCPR): **Informação Funcional Quântica (QFI)**. Orientador: Rodrigo Pasti. Coorientador: Jonas Krause.
+Aluna: Rafaella Somoza.
 
-## What's inside
+## Comece por aqui
 
-| Module | Topic | What you'll see |
+| Pasta | O que é | Estado |
 |---|---|---|
-| `01_single_qubit_gates` | Superposition, phase, interference | Why phase is invisible in Z but shows up after H-Z-H |
-| `02_two_qubits` | Entanglement | Bell states and their correlations |
-| `03_oracles` | Oracles & Deutsch–Jozsa | One query to tell constant from balanced (n = 2, 3), plus noise robustness |
-| `04_noise` / `04_noise_and_fidelity` | Noise & fidelity | Phase damping vs. depolarizing, and what it does to interference and entanglement |
-| `05_communication` | Teleportation | Teleporting a qubit, then watching fidelity fall as noise grows |
-| `06_multipartite` | GHZ vs. W | Which entangled state survives noise better? |
-| `07_agentic` | Small decision policies | Choosing shots, measurement basis (Z vs. X) and noise thresholds |
-| `08_grover` | Grover search | Ideal vs. noisy, and a stopping rule |
+| [`qfi-circuitos/`](qfi-circuitos/) | Piloto atual: em circuitos aleatórios de 4 qubits, a QFI (e entropia, fase) ajuda a escolher que mutação tentar? | **Em uso** |
+| [`relatorio-parcial/`](relatorio-parcial/) | Relatório Parcial PIBIC 2026-2027 (template da PUCPR), `.docx` e `.pdf` | **Em uso** |
+| [`arquivo/`](arquivo/) | Tudo que veio antes ou não está mais em uso (QAOA vs EDA/GA no MIS, exercício de observáveis, experimentos de estudo) | Arquivado, não apagado |
 
-Each module has its own `README.md` with the experiments and takeaways, and most keep their plots in a `results/` folder. 📈
+Resumo do estado atual: [`qfi-circuitos/README.md`](qfi-circuitos/README.md).
 
-## Running an experiment
-
-```bash
-pip install qiskit qiskit-aer matplotlib numpy
-python experiments/01_single_qubit_gates/exp_01_hadamard_superposition.py
-```
-
-Experiments are numbered inside each module, so reading them in order tells a story.
-
-## Also here: `qfi-mis/`
-
-A research side project (PIBIC, PUCPR): measuring **Quantum Functional Information** on Maximum Independent Set, and comparing QAOA with classical EDAs and genetic algorithms on the same landscape. Work in progress — see [`qfi-mis/README.md`](qfi-mis/README.md).
-
-## License
-
-The code in [`experiments/`](experiments/) is released under the [MIT License](experiments/LICENSE). Please keep the attribution: *Rafaella Somoza*.
-`qfi-mis/` is a separate research project and is not covered by that license yet.
-
----
-
-Made with curiosity (and a lot of `AerSimulator`) 💜
+## Licença
+O código de [`arquivo/experiments/`](arquivo/experiments/) é MIT (ver [`arquivo/experiments/LICENSE`](arquivo/experiments/LICENSE)), mantendo a atribuição: *Rafaella Somoza*.
+O restante é projeto de pesquisa e ainda não tem licença definida.
