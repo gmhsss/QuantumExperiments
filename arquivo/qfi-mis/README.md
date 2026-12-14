@@ -1,3 +1,5 @@
+> **Arquivado (etapa exploratória).** O foco atual do projeto está em [`../../qfi-circuitos/`](../../qfi-circuitos/). Esta pasta guarda o trabalho com MIS (QAOA vs EDA/GA) que originou a escala em bits.
+
 # QFI em MIS — Informação Funcional Quântica (PIBIC PUCPR)
 
 Mede a informação funcional I_F(x) = -log2(|{y : H(y) <= H(x)}| / 2^n) sobre o espaço do problema
