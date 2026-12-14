@@ -1,5 +1,7 @@
 # qfi-circuitos — a informação funcional ajuda a escolher a mutação?
 
+Projeto: **Investigação da informação funcional quântica em evolução de circuitos** (PIBIC PUCPR 2026/2027).
+
 **Pergunta.** Em circuitos aleatórios de 4 qubits (alvo GHZ, função = fidelidade F com o alvo), a QFI (raridade da fidelidade, QFI = −log₂P(F)) enxerga algo que a fidelidade sozinha não enxerga? Medido de forma prática: ela ajuda a escolher **que tipo de mutação** tentar (fase +π/2, fase −π/2, inserir CX/CZ, remover porta, ajuste fino de ângulo) num algoritmo evolutivo, com o mesmo orçamento de avaliações?
 
 Parte do artigo de Pasti e Krause (2025), [arXiv:2509.11409](https://arxiv.org/abs/2509.11409). O trabalho anterior (QAOA vs EDA/GA no MIS) está em [`../arquivo/qfi-mis/`](../arquivo/qfi-mis/).

@@ -1,6 +1,6 @@
 # QuantumExperiments — PIBIC PUCPR 2026/2027
 
-Iniciação científica (PUCPR): **Informação Funcional Quântica (QFI)**. Orientador: Rodrigo Pasti. Coorientador: Jonas Krause.
+Iniciação científica (PUCPR) — **Investigação da informação funcional quântica em evolução de circuitos**. Tema: Informação Funcional Quântica (QFI). Orientador: Rodrigo Pasti. Coorientador: Jonas Krause.
 Aluna: Rafaella Somoza.
 
 ## Comece por aqui
@@ -8,8 +8,9 @@ Aluna: Rafaella Somoza.
 | Pasta | O que é | Estado |
 |---|---|---|
 | [`qfi-circuitos/`](qfi-circuitos/) | Piloto atual: em circuitos aleatórios de 4 qubits, a QFI (e entropia, fase) ajuda a escolher que mutação tentar? | **Em uso** |
-| [`relatorio-parcial/`](relatorio-parcial/) | Relatório Parcial PIBIC 2026-2027 (template da PUCPR), `.docx` e `.pdf` | **Em uso** |
 | [`arquivo/`](arquivo/) | Tudo que veio antes ou não está mais em uso (QAOA vs EDA/GA no MIS, exercício de observáveis, experimentos de estudo) | Arquivado, não apagado |
+
+O Relatório Parcial do PIBIC não é versionado neste repositório (cópia local, fora do Git). O estudo com MIS é a etapa exploratória, em `arquivo/`.
 
 Resumo do estado atual: [`qfi-circuitos/README.md`](qfi-circuitos/README.md).
 

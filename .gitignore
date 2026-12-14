@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.pkl
 .DS_Store
+
+# relatório do PIBIC: fica fora do repositório público
+relatorio-parcial/
